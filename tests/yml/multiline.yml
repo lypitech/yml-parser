@@ -1,0 +1,27 @@
+# Chaînes multi-lignes avec |
+literal_block: |
+  This is a
+  multiline
+  string
+  with line breaks preserved
+
+# Chaînes multi-lignes avec >
+folded_block: >
+  This is a
+  multiline string
+  that will be folded
+  into a single line
+
+# Multi-ligne avec indentation
+indented_text: |
+  Line 1
+    Indented line 2
+      More indented line 3
+  Back to line 4
+
+# Description longue
+description: >
+  This is a very long description
+  that spans multiple lines but
+  should be treated as a single
+  paragraph when parsed.

@@ -1,0 +1,14 @@
+# Ceci est un commentaire
+value_with_comment: data
+
+# Commentaire multi-lignes
+# qui continue ici
+# et encore ici
+another_value: test
+
+key: value
+
+# Section suivante
+section:
+  # Commentaire dans la section
+  nested_key: nested_value

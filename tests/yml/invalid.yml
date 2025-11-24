@@ -1,0 +1,6 @@
+# Fichier YAML invalide pour tester les erreurs
+this is not: valid yaml syntax
+  wrong indentation
+- list item without parent
+key: value: with: multiple: colons
+[unclosed bracket

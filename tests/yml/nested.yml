@@ -1,0 +1,21 @@
+# Structures imbriquées
+user:
+  name: John
+  age: 30
+  address:
+    city: Paris
+    zipcode: "75001"
+    country: France
+    coordinates:
+      lat: 48.8566
+      lon: 2.3522
+
+company:
+  name: TechCorp
+  departments:
+    engineering:
+      head: Alice
+      team_size: 50
+    sales:
+      head: Bob
+      team_size: 30

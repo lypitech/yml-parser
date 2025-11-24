@@ -1,0 +1,76 @@
+# Fichier de configuration complet et réaliste
+version: "1.0"
+environment: production
+
+database:
+  type: postgresql
+  host: localhost
+  port: 5432
+  name: myapp_db
+  username: dbuser
+  password: secret_password
+  pool_size: 20
+  timeout: 5000
+
+cache:
+  enabled: true
+  type: redis
+  host: localhost
+  port: 6379
+  ttl: 3600
+
+api:
+  base_url: https://api.example.com
+  version: v1
+  endpoints:
+    - name: users
+      path: /users
+      methods: [GET, POST, PUT, DELETE]
+    - name: posts
+      path: /posts
+      methods: [GET, POST]
+  rate_limit:
+    requests_per_minute: 60
+    burst: 10
+
+users:
+  - username: admin
+    email: admin@example.com
+    roles:
+      - administrator
+      - user
+    active: true
+    created_at: 2024-01-01T00:00:00Z
+  - username: john_doe
+    email: john@example.com
+    roles:
+      - user
+    active: true
+    created_at: 2024-01-15T10:30:00Z
+
+logging:
+  level: info
+  outputs:
+    - type: console
+      format: json
+    - type: file
+      path: /var/log/myapp.log
+      max_size: 100MB
+      max_backups: 5
+
+features:
+  authentication: true
+  authorization: true
+  analytics: false
+  notifications:
+    email: true
+    sms: false
+    push: true
+
+settings:
+  debug: false
+  maintenance_mode: false
+  max_upload_size: 10485760
+  allowed_origins:
+    - https://example.com
+    - https://www.example.com

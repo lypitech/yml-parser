@@ -1,0 +1,31 @@
+# Contenu mixte: objets et listes
+mixed:
+  key: value
+  list:
+    - 1
+    - 2
+    - 3
+  nested:
+    another_key: another_value
+    another_list:
+      - a
+      - b
+
+# Configuration réaliste
+config:
+  app_name: MyApp
+  version: 1.0.0
+  features:
+    - authentication
+    - logging
+    - caching
+  database:
+    type: postgresql
+    connections:
+      - host: db1.example.com
+        port: 5432
+      - host: db2.example.com
+        port: 5432
+  settings:
+    debug: true
+    max_connections: 100

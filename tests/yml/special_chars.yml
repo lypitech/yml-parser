@@ -1,0 +1,15 @@
+# Caractères spéciaux
+colon_value: "value:with:colons"
+quote_value: "value\"with\"quotes"
+apostrophe: "it's working"
+backslash: "path\\to\\file"
+unicode: "Hello 世界 🌍"
+
+# URLs
+website: https://example.com/path?param=value
+email: user@domain.com
+
+# Symboles
+symbols: "!@#$%^&*()"
+math: "2 + 2 = 4"
+comparison: "x > y && a < b"
