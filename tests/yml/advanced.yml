@@ -1,0 +1,13 @@
+# Valeurs null
+null_value: null
+tilde_null: ~
+empty_null:
+
+# Types explicites
+explicit_string: !!str 123
+explicit_int: !!int "456"
+explicit_float: !!float "3.14"
+
+# Timestamps
+timestamp: 2024-01-15T10:30:00Z
+date: 2024-01-15

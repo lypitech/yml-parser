@@ -1,0 +1,28 @@
+# Configuration application réaliste
+application:
+  name: MyApplication
+  version: 2.1.0
+  description: "A sample application configuration"
+
+database:
+  host: db.example.com
+  port: 5432
+  name: production_db
+  credentials:
+    username: app_user
+    password: secure_pass_123
+  options:
+    ssl: true
+    pool_size: 25
+    timeout: 30
+
+server:
+  port: 8080
+  host: 0.0.0.0
+  workers: 4
+  max_connections: 1000
+
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval: 30

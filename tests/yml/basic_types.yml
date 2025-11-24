@@ -1,0 +1,25 @@
+# Tests des types de base
+string_value: hello world
+quoted_string: "value with spaces"
+empty_string: ""
+single_quoted: 'single quotes'
+
+# Nombres entiers
+positive_int: 42
+negative_int: -10
+zero: 0
+large_int: 1000000
+
+# Nombres décimaux
+float_value: 3.14
+negative_float: -2.5
+double_value: 3.141592653589793
+scientific: 1.23e-4
+
+# Booléens
+bool_true: true
+bool_false: false
+yes_value: yes
+no_value: no
+on_value: on
+off_value: off

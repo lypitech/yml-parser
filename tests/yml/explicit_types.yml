@@ -1,0 +1,11 @@
+# Types explicites YAML
+explicit_string: !!str 123
+string_number: !!str "456"
+explicit_int: !!int "789"
+explicit_float: !!float "3.14"
+explicit_bool: !!bool "true"
+
+# Force string sur valeurs spéciales
+not_a_bool: !!str yes
+not_a_null: !!str null
+not_a_number: !!str 42

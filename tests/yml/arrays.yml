@@ -1,0 +1,45 @@
+# Listes simples
+simple_list:
+  - item1
+  - item2
+  - item3
+
+numbers:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+
+# Liste vide
+empty_list: []
+
+# Syntaxe inline
+inline_list: [a, b, c, d]
+
+# Listes imbriquées
+matrix:
+  - [1, 2, 3]
+  - [4, 5, 6]
+  - [7, 8, 9]
+
+# Liste d'objets
+users:
+  - name: Alice
+    age: 25
+    email: alice@example.com
+  - name: Bob
+    age: 30
+    email: bob@example.com
+  - name: Charlie
+    age: 35
+    email: charlie@example.com
+
+# Listes mixtes
+mixed_list:
+  - string_item
+  - 42
+  - 3.14
+  - true
+  - nested:
+      key: value

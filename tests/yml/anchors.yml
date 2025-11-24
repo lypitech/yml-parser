@@ -1,0 +1,31 @@
+# Anchors et aliases
+defaults: &defaults
+  timeout: 30
+  retry: 3
+  debug: false
+
+production:
+  <<: *defaults
+  host: prod.example.com
+  debug: false
+
+development:
+  <<: *defaults
+  host: localhost
+  debug: true
+
+# Reference simple
+original: &anchor_name "original value"
+aliased: *anchor_name
+
+# Anchor dans liste
+template: &template_item
+  type: standard
+  enabled: true
+
+items:
+  - name: item1
+    <<: *template_item
+  - name: item2
+    <<: *template_item
+    enabled: false
