@@ -1,41 +1,38 @@
 find_package(GTest CONFIG REQUIRED)
 include(GoogleTest)
 
-# ==============================================================================
-#  Create iniparser_lib library
-# ==============================================================================
-file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_SOURCE_DIR}/src/*.cpp"
-    # ...
+set(TEST_SOURCES
+    ../src/Node.cpp
+    ../src/Parser.cpp
+    ../src/Yml.cpp
 )
-# Avoid multiple main definitions
-list(FILTER TEST_SOURCES EXCLUDE REGEX ".*main\\.cpp$")
 
-if(TEST_SOURCES)
-    add_library(ymlparser_lib ${TEST_SOURCES}
-            ../src/Yml.cpp)
-    target_include_directories(ymlparser_lib PUBLIC
-        ${CMAKE_SOURCE_DIR}/include
-    )
-endif()
+add_library(ymlparser_lib STATIC ${TEST_SOURCES})
+target_include_directories(ymlparser_lib PUBLIC
+    ${CMAKE_SOURCE_DIR}/include
+)
 
-# ==============================================================================
-#  Collect all test files
-# ==============================================================================
-file(GLOB_RECURSE TEST_FILES CONFIGURE_DEPENDS "*.cpp")
+set(TEST_FILES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Arrays.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Coverage.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/EdgeCase.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ErrorHandling.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Limits.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Performance.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Structure.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Types.cpp
+)
+
 
 foreach(TEST_FILE ${TEST_FILES})
     get_filename_component(TEST_NAME ${TEST_FILE} NAME_WE)
-    add_executable(${TEST_NAME} ${TEST_FILE})
 
-    target_link_libraries(${TEST_NAME}
+    add_executable(${TEST_NAME} ${TEST_FILE})
+    target_link_libraries(${TEST_NAME} PRIVATE
+        ymlparser_lib
         GTest::gtest
         GTest::gtest_main
     )
-
-    if(TARGET ymlparser_lib)
-        target_link_libraries(${TEST_NAME} ymlparser_lib)
-    endif()
 
     gtest_discover_tests(${TEST_NAME})
 endforeach()
